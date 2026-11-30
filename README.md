@@ -14,8 +14,11 @@ flutter test
 ## Details
 
 - `lib/loan.dart` payment formula and schedule generation
+- `lib/prepayment.dart` schedule with a fixed extra monthly payment, and how
+  many months and how much interest the extra payment saves
 - `lib/main.dart` simple form and list UI
 - `test/loan_test.dart` checks a known payment, the zero-rate case and that
   the schedule pays the loan down to zero
+- `test/prepayment_test.dart` checks the extra-payment schedule and savings
 
 Payment formula: `P * r / (1 - (1 + r)^-n)` with `r` as the monthly rate.

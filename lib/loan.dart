@@ -37,3 +37,19 @@ List<ScheduleRow> amortization(
   }
   return rows;
 }
+
+/// Total interest paid over a schedule.
+double totalInterest(List<ScheduleRow> rows) =>
+    rows.fold(0.0, (sum, row) => sum + row.interest);
+
+/// The schedule as CSV: month,payment,interest,principal,balance.
+String scheduleCsv(List<ScheduleRow> rows) {
+  final buffer = StringBuffer('month,payment,interest,principal,balance\n');
+  for (final row in rows) {
+    buffer.writeln('${row.month},${row.payment.toStringAsFixed(2)},'
+        '${row.interest.toStringAsFixed(2)},'
+        '${row.principal.toStringAsFixed(2)},'
+        '${row.balance.toStringAsFixed(2)}');
+  }
+  return buffer.toString();
+}

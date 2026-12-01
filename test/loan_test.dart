@@ -20,4 +20,20 @@ void main() {
   test('invalid input throws', () {
     expect(() => monthlyPayment(0, 5, 12), throwsArgumentError);
   });
+
+  test('totalInterest adds up the schedule', () {
+    // 100000 at 12% over 60 months costs about 33466.69 in interest
+    expect(totalInterest(amortization(100000, 12, 60)),
+        closeTo(33466.69, 0.01));
+    expect(totalInterest(amortization(1200, 0, 6)), 0);
+  });
+
+  test('scheduleCsv writes a header and one line per month', () {
+    final rows = amortization(1200, 0, 3);
+    final lines = scheduleCsv(rows).trim().split('\n');
+    expect(lines.length, 4);
+    expect(lines.first, 'month,payment,interest,principal,balance');
+    expect(lines[1], '1,400.00,0.00,400.00,800.00');
+    expect(lines[3], '3,400.00,0.00,400.00,0.00');
+  });
 }

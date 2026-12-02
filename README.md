@@ -13,8 +13,8 @@ flutter test
 
 ## Details
 
-- `lib/loan.dart` payment formula, schedule generation, total interest and
- a CSV export of the schedule
+- `lib/loan.dart` payment formula, schedule generation, total interest,
+ the balance after a given month and a CSV export of the schedule
 - `lib/prepayment.dart` schedule with a fixed extra monthly payment, and how
   many months and how much interest the extra payment saves
 - `lib/main.dart` simple form and list UI

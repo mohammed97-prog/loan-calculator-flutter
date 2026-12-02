@@ -38,6 +38,14 @@ List<ScheduleRow> amortization(
   return rows;
 }
 
+/// Balance still owed after the payment of [month] (1 based).
+double balanceAfter(List<ScheduleRow> rows, int month) {
+  if (month < 1 || month > rows.length) {
+    throw ArgumentError('Month must be between 1 and ${rows.length}');
+  }
+  return rows[month - 1].balance;
+}
+
 /// Total interest paid over a schedule.
 double totalInterest(List<ScheduleRow> rows) =>
     rows.fold(0.0, (sum, row) => sum + row.interest);

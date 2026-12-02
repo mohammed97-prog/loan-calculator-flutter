@@ -36,4 +36,12 @@ void main() {
     expect(lines[1], '1,400.00,0.00,400.00,800.00');
     expect(lines[3], '3,400.00,0.00,400.00,0.00');
   });
+
+  test('balanceAfter reads the balance for a month', () {
+    final rows = amortization(1200, 0, 3);
+    expect(balanceAfter(rows, 1), 800);
+    expect(balanceAfter(rows, 3), 0);
+    expect(() => balanceAfter(rows, 0), throwsArgumentError);
+    expect(() => balanceAfter(rows, 4), throwsArgumentError);
+  });
 }

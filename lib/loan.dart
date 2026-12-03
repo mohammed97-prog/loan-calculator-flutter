@@ -46,6 +46,10 @@ double balanceAfter(List<ScheduleRow> rows, int month) {
   return rows[month - 1].balance;
 }
 
+/// Total interest as a percentage of the amount borrowed.
+double costOfCreditPercent(double principal, List<ScheduleRow> rows) =>
+    totalInterest(rows) / principal * 100;
+
 /// Total interest paid over a schedule.
 double totalInterest(List<ScheduleRow> rows) =>
     rows.fold(0.0, (sum, row) => sum + row.interest);

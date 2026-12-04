@@ -18,6 +18,9 @@ flutter test
  amount borrowed and a CSV export of the schedule
 - `lib/prepayment.dart` schedule with a fixed extra monthly payment, and how
   many months and how much interest the extra payment saves
+- `lib/affordability.dart` the debt burden ratio (payment over monthly income),
+  the largest loan that keeps the payment inside a share of income, and a check
+  of a requested amount against that ceiling
 - `lib/main.dart` simple form and list UI
 - `test/loan_test.dart` checks a known payment, the zero-rate case and that
   the schedule pays the loan down to zero

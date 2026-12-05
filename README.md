@@ -21,9 +21,15 @@ flutter test
 - `lib/affordability.dart` the debt burden ratio (payment over monthly income),
   the largest loan that keeps the payment inside a share of income, and a check
   of a requested amount against that ceiling
+- `lib/settlement.dart` settlement figure for paying the loan off early: the
+  outstanding principal after the instalments already paid, an early
+  settlement fee as a percentage of it, the amount due to close the loan and
+  the interest on the instalments that will not be paid
 - `lib/main.dart` simple form and list UI
 - `test/loan_test.dart` checks a known payment, the zero-rate case and that
   the schedule pays the loan down to zero
 - `test/prepayment_test.dart` checks the extra-payment schedule and savings
+- `test/settlement_test.dart` checks the settlement figure against the
+  schedule, the fee and the interest saved
 
 Payment formula: `P * r / (1 - (1 + r)^-n)` with `r` as the monthly rate.

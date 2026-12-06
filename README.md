@@ -11,6 +11,11 @@ flutter run
 flutter test
 ```
 
+Flutter is not installed on the machine this was built on, so the UI has not
+been run. The calculation logic is covered by the unit tests, and
+`dart run example/main.dart` prints a payment, a settlement figure and an
+affordability check.
+
 ## Details
 
 - `lib/loan.dart` payment formula, schedule generation, total interest,

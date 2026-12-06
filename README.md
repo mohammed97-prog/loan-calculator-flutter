@@ -25,11 +25,17 @@ flutter test
   outstanding principal after the instalments already paid, an early
   settlement fee as a percentage of it, the amount due to close the loan and
   the interest on the instalments that will not be paid
+- `lib/repricing.dart` schedule after a rate change: the instalments already
+  paid stay as they were, the balance left is spread over the months that
+  remain at the new rate, and the extra interest over the original rate is
+  reported
 - `lib/main.dart` simple form and list UI
 - `test/loan_test.dart` checks a known payment, the zero-rate case and that
   the schedule pays the loan down to zero
 - `test/prepayment_test.dart` checks the extra-payment schedule and savings
 - `test/settlement_test.dart` checks the settlement figure against the
   schedule, the fee and the interest saved
+- `test/repricing_test.dart` checks the repriced schedule, the change in the
+  instalment and the extra interest
 
 Payment formula: `P * r / (1 - (1 + r)^-n)` with `r` as the monthly rate.

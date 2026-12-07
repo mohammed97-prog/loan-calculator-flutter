@@ -1,0 +1,141 @@
+import 'package:flutter/material.dart';
+
+import '../app_state.dart';
+import '../format.dart';
+import '../loan.dart';
+import '../widgets/inputs.dart';
+
+/// The loan itself: the payment, what it costs, and the month by month
+/// schedule.
+class LoanScreen extends StatelessWidget {
+  const LoanScreen({super.key, required this.state});
+
+  final LoanState state;
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: state,
+      builder: (context, _) {
+        List<ScheduleRow>? rows;
+        String? error;
+        try {
+          rows = amortization(state.loanAmount, state.annualRate, state.term);
+        } on ArgumentError catch (e) {
+          error = e.message.toString();
+        }
+        return ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            Card(
+              margin: EdgeInsets.zero,
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Wrap(
+                  spacing: 16,
+                  runSpacing: 16,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    NumberField(
+                        controller: state.amount, label: 'Loan amount'),
+                    NumberField(
+                      controller: state.rate,
+                      label: 'Annual rate',
+                      suffix: '%',
+                      width: 180,
+                    ),
+                    NumberField(
+                      controller: state.months,
+                      label: 'Term',
+                      suffix: 'months',
+                      width: 180,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+            if (error != null)
+              Card(
+                margin: EdgeInsets.zero,
+                color: Theme.of(context).colorScheme.errorContainer,
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Text(error),
+                ),
+              ),
+            if (rows != null && rows.isNotEmpty) ...[
+              Row(
+                children: [
+                  Expanded(
+                    child: Stat(
+                      label: 'Monthly payment',
+                      value: money(rows.first.payment),
+                      big: true,
+                    ),
+                  ),
+                  Expanded(
+                    child: Stat(
+                      label: 'Total interest',
+                      value: money(totalInterest(rows)),
+                    ),
+                  ),
+                  Expanded(
+                    child: Stat(
+                      label: 'Cost of credit',
+                      value:
+                          '${costOfCreditPercent(state.loanAmount, rows).toStringAsFixed(1)}%',
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              Card(
+                margin: EdgeInsets.zero,
+                child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: SizedBox(
+                    height: 360,
+                    child: SingleChildScrollView(
+                      child: SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        child: DataTable(
+                          columnSpacing: 26,
+                          columns: const [
+                            DataColumn(label: Text('Month'), numeric: true),
+                            DataColumn(label: Text('Payment'), numeric: true),
+                            DataColumn(label: Text('Interest'), numeric: true),
+                            DataColumn(label: Text('Principal'), numeric: true),
+                            DataColumn(label: Text('Balance'), numeric: true),
+                          ],
+                          rows: [
+                            for (final row in rows)
+                              DataRow(cells: [
+                                DataCell(Text(row.month.toString())),
+                                DataCell(Text(money(row.payment))),
+                                DataCell(Text(money(row.interest))),
+                                DataCell(Text(money(row.principal))),
+                                DataCell(Text(money(row.balance))),
+                              ]),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16),
+              CopyBlock(
+                title: 'Schedule CSV',
+                subtitle: 'One line per month, for a spreadsheet.',
+                text: scheduleCsv(rows),
+                height: 160,
+                copiedMessage: 'Schedule copied',
+              ),
+            ],
+          ],
+        );
+      },
+    );
+  }
+}

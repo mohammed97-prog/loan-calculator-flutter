@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 
-import 'loan.dart';
+import 'app_state.dart';
+import 'screens/affordability_screen.dart';
+import 'screens/extra_payments_screen.dart';
+import 'screens/loan_screen.dart';
+import 'screens/settlement_screen.dart';
 
 void main() => runApp(const LoanApp());
 
@@ -10,92 +14,66 @@ class LoanApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Loan Calculator',
-      theme: ThemeData(colorSchemeSeed: Colors.indigo, useMaterial3: true),
-      home: const CalculatorPage(),
+      title: 'Loan calculator',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),
+        useMaterial3: true,
+      ),
+      home: const HomeShell(),
     );
   }
 }
 
-class CalculatorPage extends StatefulWidget {
-  const CalculatorPage({super.key});
+class HomeShell extends StatefulWidget {
+  const HomeShell({super.key});
 
   @override
-  State<CalculatorPage> createState() => _CalculatorPageState();
+  State<HomeShell> createState() => _HomeShellState();
 }
 
-class _CalculatorPageState extends State<CalculatorPage> {
-  final amount = TextEditingController(text: '100000');
-  final rate = TextEditingController(text: '12');
-  final months = TextEditingController(text: '60');
-  List<ScheduleRow> rows = [];
-  String? error;
-
-  void _calculate() {
-    try {
-      final result = amortization(double.parse(amount.text),
-          double.parse(rate.text), int.parse(months.text));
-      setState(() {
-        rows = result;
-        error = null;
-      });
-    } catch (_) {
-      setState(() {
-        rows = [];
-        error = 'Check the values you entered';
-      });
-    }
-  }
+class _HomeShellState extends State<HomeShell> {
+  final LoanState state = LoanState();
+  int index = 0;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Loan Calculator')),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          children: [
-            TextField(
-                controller: amount,
-                keyboardType: TextInputType.number,
-                decoration: const InputDecoration(labelText: 'Amount')),
-            TextField(
-                controller: rate,
-                keyboardType: TextInputType.number,
-                decoration:
-                    const InputDecoration(labelText: 'Annual rate (%)')),
-            TextField(
-                controller: months,
-                keyboardType: TextInputType.number,
-                decoration: const InputDecoration(labelText: 'Months')),
-            const SizedBox(height: 12),
-            FilledButton(onPressed: _calculate, child: const Text('Calculate')),
-            if (error != null)
-              Padding(
-                padding: const EdgeInsets.only(top: 8),
-                child: Text(error!, style: const TextStyle(color: Colors.red)),
-              ),
-            if (rows.isNotEmpty) ...[
-              const SizedBox(height: 12),
-              Text('Monthly payment: ${rows.first.payment.toStringAsFixed(2)}'),
-              Expanded(
-                child: ListView.builder(
-                  itemCount: rows.length,
-                  itemBuilder: (_, i) {
-                    final r = rows[i];
-                    return ListTile(
-                      dense: true,
-                      title: Text('Month ${r.month}'),
-                      subtitle: Text(
-                          'Interest ${r.interest.toStringAsFixed(2)}  Principal ${r.principal.toStringAsFixed(2)}'),
-                      trailing: Text(r.balance.toStringAsFixed(2)),
-                    );
-                  },
-                ),
-              ),
-            ],
-          ],
-        ),
+      appBar: AppBar(title: const Text('Loan calculator')),
+      body: IndexedStack(
+        index: index,
+        children: [
+          LoanScreen(state: state),
+          AffordabilityScreen(state: state),
+          ExtraPaymentsScreen(state: state),
+          SettlementScreen(state: state),
+        ],
+      ),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: index,
+        onDestinationSelected: (value) => setState(() => index = value),
+        destinations: const [
+          NavigationDestination(
+            icon: Icon(Icons.calculate_outlined),
+            selectedIcon: Icon(Icons.calculate),
+            label: 'Loan',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.account_balance_outlined),
+            selectedIcon: Icon(Icons.account_balance),
+            label: 'Afford',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.savings_outlined),
+            selectedIcon: Icon(Icons.savings),
+            label: 'Extra',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.handshake_outlined),
+            selectedIcon: Icon(Icons.handshake),
+            label: 'Close',
+          ),
+        ],
       ),
     );
   }

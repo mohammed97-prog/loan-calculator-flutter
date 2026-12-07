@@ -3,18 +3,44 @@
 Fixed-rate loan calculator. Enter an amount, annual rate and term to get the
 monthly payment and a month-by-month amortization schedule.
 
-## Run
+## Status
+
+The app runs: the four tabs below were built and opened in a browser from this
+source, with the loan, affordability, extra payment and settlement figures
+worked out from the values on screen. The calculation logic is covered by the
+unit tests, and `dart run example/main.dart` prints a payment, a settlement
+figure and an affordability check.
+
+## Run the app
+
+The app code lives in `lib/`; the repository keeps no generated platform
+folders. Create a runner for your platform once, then run:
 
 ```
 flutter pub get
-flutter run
-flutter test
+flutter create --platforms=web .
+flutter run -d chrome
 ```
 
-Flutter is not installed on the machine this was built on, so the UI has not
-been run. The calculation logic is covered by the unit tests, and
-`dart run example/main.dart` prints a payment, a settlement figure and an
-affordability check.
+## The app
+
+- **Loan** takes the amount, the annual rate and the term, and shows the
+  monthly payment, the total interest and the cost of credit as a percentage of
+  the amount borrowed, then the month by month schedule with a running balance
+  and a CSV export of it.
+- **Afford** takes the monthly income and the largest share of it the lender
+  allows, then shows the payment as a share of income, whether it fits, and the
+  largest loan and largest payment that income supports.
+- **Extra** adds a fixed amount to every instalment and shows how many months
+  that takes off the term and how much interest it saves against the agreed
+  term.
+- **Close** covers the two things the bank does to a running loan: a rate
+  change in a chosen month, which shows the payment before and after and the
+  extra interest over the original rate, and an early settlement figure with
+  the outstanding principal, the fee and the interest no longer paid.
+
+Every figure updates as the numbers are typed, and a value the calculation
+cannot use shows its reason in place of the figures.
 
 ## Details
 
@@ -34,7 +60,7 @@ affordability check.
   paid stay as they were, the balance left is spread over the months that
   remain at the new rate, and the extra interest over the original rate is
   reported
-- `lib/main.dart` simple form and list UI
+- `lib/main.dart` the shell with the four tabs
 - `test/loan_test.dart` checks a known payment, the zero-rate case and that
   the schedule pays the loan down to zero
 - `test/prepayment_test.dart` checks the extra-payment schedule and savings

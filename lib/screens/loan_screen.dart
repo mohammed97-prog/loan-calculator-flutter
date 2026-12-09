@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../app_state.dart';
 import '../format.dart';
 import '../loan.dart';
+import '../statement.dart';
 import '../widgets/inputs.dart';
 
 /// The loan itself: the payment, what it costs, and the month by month
@@ -88,6 +89,55 @@ class LoanScreen extends StatelessWidget {
                     ),
                   ),
                 ],
+              ),
+              const SizedBox(height: 16),
+              Card(
+                margin: EdgeInsets.zero,
+                child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Year by year',
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        'What each year of the loan costs and what is left at '
+                        'the end of it, the way the annual statement shows it.',
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                      const SizedBox(height: 8),
+                      SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        child: DataTable(
+                          columnSpacing: 26,
+                          columns: const [
+                            DataColumn(label: Text('Year'), numeric: true),
+                            DataColumn(label: Text('Instalments'),
+                                numeric: true),
+                            DataColumn(label: Text('Paid'), numeric: true),
+                            DataColumn(label: Text('Interest'), numeric: true),
+                            DataColumn(label: Text('Principal'), numeric: true),
+                            DataColumn(label: Text('Balance'), numeric: true),
+                          ],
+                          rows: [
+                            for (final year in annualSummary(rows))
+                              DataRow(cells: [
+                                DataCell(Text(year.year.toString())),
+                                DataCell(Text(year.months.toString())),
+                                DataCell(Text(money(year.payments))),
+                                DataCell(Text(money(year.interest))),
+                                DataCell(Text(money(year.principal))),
+                                DataCell(Text(money(year.closingBalance))),
+                              ]),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ),
               const SizedBox(height: 16),
               Card(

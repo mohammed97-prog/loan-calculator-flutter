@@ -26,8 +26,10 @@ flutter run -d chrome
 
 - **Loan** takes the amount, the annual rate and the term, and shows the
   monthly payment, the total interest and the cost of credit as a percentage of
-  the amount borrowed, then the month by month schedule with a running balance
-  and a CSV export of it.
+  the amount borrowed, then a year by year summary of the statement (what each
+  loan year costs in interest and principal and the balance left at the end of
+  it), the month by month schedule with a running balance and a CSV export of
+  it.
 - **Afford** takes the monthly income and the largest share of it the lender
   allows, then shows the payment as a share of income, whether it fits, and the
   largest loan and largest payment that income supports.
@@ -56,6 +58,9 @@ cannot use shows its reason in place of the figures.
   outstanding principal after the instalments already paid, an early
   settlement fee as a percentage of it, the amount due to close the loan and
   the interest on the instalments that will not be paid
+- `lib/statement.dart` the schedule grouped into loan years of twelve
+  instalments, each with the amount paid, the interest and principal in it and
+  the closing balance, for the annual statement
 - `lib/repricing.dart` schedule after a rate change: the instalments already
   paid stay as they were, the balance left is spread over the months that
   remain at the new rate, and the extra interest over the original rate is
@@ -68,5 +73,8 @@ cannot use shows its reason in place of the figures.
   schedule, the fee and the interest saved
 - `test/repricing_test.dart` checks the repriced schedule, the change in the
   instalment and the extra interest
+- `test/statement_test.dart` checks the year grouping, that the year interest
+  adds up to the interest of the whole schedule and that the closing balance
+  ends at zero
 
 Payment formula: `P * r / (1 - (1 + r)^-n)` with `r` as the monthly rate.

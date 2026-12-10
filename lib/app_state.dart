@@ -17,6 +17,7 @@ class LoanState extends ChangeNotifier {
   final ratio = TextEditingController(text: '50');
 
   final extra = TextEditingController(text: '500');
+  final target = TextEditingController(text: '36');
 
   final changeMonth = TextEditingController(text: '24');
   final newRate = TextEditingController(text: '14');
@@ -31,6 +32,7 @@ class LoanState extends ChangeNotifier {
         income,
         ratio,
         extra,
+        target,
         changeMonth,
         newRate,
         paidMonths,
@@ -43,6 +45,7 @@ class LoanState extends ChangeNotifier {
   double get monthlyIncome => number(income);
   double get maxRatio => number(ratio) / 100;
   double get extraPerMonth => number(extra);
+  int get targetMonths => number(target).round();
   int get repriceMonth => number(changeMonth).round();
   double get repricedRate => number(newRate);
   int get paid => number(paidMonths).round();

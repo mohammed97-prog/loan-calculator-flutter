@@ -60,8 +60,44 @@ class ExtraPaymentsScreen extends StatelessWidget {
                       label: 'Extra each month',
                       width: 200,
                     ),
+                    NumberField(
+                      controller: state.target,
+                      label: 'Finish in',
+                      suffix: 'months',
+                      width: 180,
+                    ),
                   ],
                 ),
+              ),
+            ),
+            const SizedBox(height: 16),
+            Card(
+              margin: EdgeInsets.zero,
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Builder(builder: (context) {
+                  String line;
+                  try {
+                    final needed = extraToFinishIn(state.loanAmount,
+                        state.annualRate, state.term, state.targetMonths);
+                    if (needed == 0) {
+                      line = 'The agreed term already finishes within '
+                          '${state.targetMonths} months, so no extra is '
+                          'needed.';
+                    } else {
+                      final summary = payoffWithExtra(state.loanAmount,
+                          state.annualRate, state.term, needed);
+                      line = 'To clear the loan in ${state.targetMonths} '
+                          'months, pay ${money(needed)} extra every month. '
+                          'That finishes it in ${summary.rows.length} months '
+                          'and saves ${money(summary.interestSaved)} of '
+                          'interest.';
+                    }
+                  } on ArgumentError catch (e) {
+                    line = e.message.toString();
+                  }
+                  return Text(line, style: theme.textTheme.bodyMedium);
+                }),
               ),
             ),
             const SizedBox(height: 16),

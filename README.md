@@ -35,7 +35,9 @@ flutter run -d chrome
   largest loan and largest payment that income supports.
 - **Extra** adds a fixed amount to every instalment and shows how many months
   that takes off the term and how much interest it saves against the agreed
-  term.
+  term. It also works the other way: give it a target term and it says how much
+  extra a month clears the loan inside that term, rounded up to the cent so the
+  target is met.
 - **Close** covers the two things the bank does to a running loan: a rate
   change in a chosen month, which shows the payment before and after and the
   extra interest over the original rate, and an early settlement figure with
@@ -49,8 +51,9 @@ cannot use shows its reason in place of the figures.
 - `lib/loan.dart` payment formula, schedule generation, total interest,
  the balance after a given month, the cost of credit as a percentage of the
  amount borrowed and a CSV export of the schedule
-- `lib/prepayment.dart` schedule with a fixed extra monthly payment, and how
-  many months and how much interest the extra payment saves
+- `lib/prepayment.dart` schedule with a fixed extra monthly payment, how many
+  months and how much interest the extra payment saves, and `extraToFinishIn`,
+  the extra a month needed to clear the loan within a target term
 - `lib/affordability.dart` the debt burden ratio (payment over monthly income),
   the largest loan that keeps the payment inside a share of income, and a check
   of a requested amount against that ceiling
@@ -73,6 +76,9 @@ cannot use shows its reason in place of the figures.
   schedule, the fee and the interest saved
 - `test/repricing_test.dart` checks the repriced schedule, the change in the
   instalment and the extra interest
+- `test/target_term_test.dart` checks the extra for a target term: it meets
+  the target, a cent less misses it, a shorter target costs more, a target at
+  or beyond the term needs nothing, the zero rate case and a one month target
 - `test/statement_test.dart` checks the year grouping, that the year interest
   adds up to the interest of the whole schedule and that the closing balance
   ends at zero

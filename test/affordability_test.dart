@@ -82,4 +82,38 @@ void main() {
     expect(tooBig.fits, isFalse);
     expect(tooBig.ratio, greaterThan(0.5));
   });
+
+  test('a rate rise lifts the payment on the same loan', () {
+    final base = monthlyPayment(200000, 12, 60);
+    final stressed =
+        stressedPayment(amount: 200000, annualRatePercent: 12, months: 60);
+    expect(stressed, greaterThan(base));
+    expect(stressed, closeTo(monthlyPayment(200000, 15, 60), 0.001));
+    expect(
+        () => stressedPayment(
+            amount: 200000, annualRatePercent: 12, months: 60, extraPoints: -1),
+        throwsArgumentError);
+  });
+
+  test('the stress check says whether the payment still fits', () {
+    final check = checkStressedAffordability(
+        amount: 200000,
+        monthlyIncome: 12000,
+        annualRatePercent: 12,
+        months: 60);
+    expect(check.extraPoints, 3);
+    expect(check.ratio, closeTo(check.monthlyPayment / 12000, 1e-9));
+    expect(check.fits, isTrue);
+
+    final tight = checkStressedAffordability(
+        amount: 200000,
+        monthlyIncome: 6000,
+        annualRatePercent: 12,
+        months: 60);
+    expect(tight.fits, isFalse);
+    expect(
+        tight.maxAmount,
+        lessThan(maxLoanForIncome(
+            monthlyIncome: 6000, annualRatePercent: 12, months: 60)));
+  });
 }

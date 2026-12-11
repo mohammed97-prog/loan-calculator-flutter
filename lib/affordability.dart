@@ -85,3 +85,68 @@ AffordabilityCheck checkAffordability({
     ),
   );
 }
+
+/// Payment on the same loan if the rate rose by [extraPoints] percentage
+/// points.
+double stressedPayment({
+  required double amount,
+  required double annualRatePercent,
+  required int months,
+  double extraPoints = 3,
+}) {
+  if (extraPoints < 0) {
+    throw ArgumentError('Rate rise cannot be negative');
+  }
+  return monthlyPayment(amount, annualRatePercent + extraPoints, months);
+}
+
+/// The requested loan checked again at a higher rate: the payment after the
+/// rise, its share of income, and the largest loan the income would still
+/// support at that rate.
+class StressCheck {
+  StressCheck({
+    required this.extraPoints,
+    required this.monthlyPayment,
+    required this.ratio,
+    required this.maxRatio,
+    required this.maxAmount,
+  });
+
+  final double extraPoints;
+  final double monthlyPayment;
+  final double ratio;
+  final double maxRatio;
+  final double maxAmount;
+
+  bool get fits => ratio <= maxRatio;
+}
+
+/// Tests a requested amount against a rate rise, the way a lender checks that
+/// a borrower could still pay if the rate moved.
+StressCheck checkStressedAffordability({
+  required double amount,
+  required double monthlyIncome,
+  required double annualRatePercent,
+  required int months,
+  double maxRatio = 0.5,
+  double extraPoints = 3,
+}) {
+  final payment = stressedPayment(
+    amount: amount,
+    annualRatePercent: annualRatePercent,
+    months: months,
+    extraPoints: extraPoints,
+  );
+  return StressCheck(
+    extraPoints: extraPoints,
+    monthlyPayment: payment,
+    ratio: debtBurdenRatio(payment, monthlyIncome),
+    maxRatio: maxRatio,
+    maxAmount: maxLoanForIncome(
+      monthlyIncome: monthlyIncome,
+      annualRatePercent: annualRatePercent + extraPoints,
+      months: months,
+      maxRatio: maxRatio,
+    ),
+  );
+}

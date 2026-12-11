@@ -32,7 +32,10 @@ flutter run -d chrome
   it.
 - **Afford** takes the monthly income and the largest share of it the lender
   allows, then shows the payment as a share of income, whether it fits, and the
-  largest loan and largest payment that income supports.
+  largest loan and largest payment that income supports. It also prices the
+  same loan three points higher, which is the check a lender runs before
+  agreeing a rate: the payment then, its share of income, and the largest loan
+  the income would still support at that rate.
 - **Extra** adds a fixed amount to every instalment and shows how many months
   that takes off the term and how much interest it saves against the agreed
   term. It also works the other way: give it a target term and it says how much

@@ -11,8 +11,6 @@ void main() {
   final rows = amortization(amount, rate, months);
   print('Monthly payment: ${payment.toStringAsFixed(2)}');
   print('Total interest: ${totalInterest(rows).toStringAsFixed(2)}');
-  print('Cost of credit: '
-      '${costOfCreditPercent(amount, rows).toStringAsFixed(2)}% of the loan');
 
   final quote = settlementQuote(
     principal: amount,

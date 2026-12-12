@@ -65,3 +65,59 @@ String scheduleCsv(List<ScheduleRow> rows) {
   }
   return buffer.toString();
 }
+
+/// The loan after the arrangement fee a bank takes up front, as a percentage
+/// of the amount borrowed.
+///
+/// The fee comes out of the money handed over, so the customer receives less
+/// than they borrow while repaying the whole amount, and the cost of credit is
+/// measured against what they actually received rather than against the
+/// amount on the contract.
+class ArrangementFee {
+  const ArrangementFee({
+    required this.amount,
+    required this.feePercent,
+    required this.fee,
+    required this.netProceeds,
+    required this.totalInterest,
+    required this.costOfCreditPercent,
+  });
+
+  final double amount;
+  final double feePercent;
+  final double fee;
+
+  /// What the customer actually receives: the amount less the fee.
+  final double netProceeds;
+  final double totalInterest;
+
+  /// Interest plus the fee, as a percentage of [netProceeds].
+  final double costOfCreditPercent;
+
+  /// Everything the customer pays back over the term.
+  double get totalRepaid => amount + totalInterest;
+}
+
+ArrangementFee arrangementFee(
+    double amount, double annualRatePercent, int months, double feePercent) {
+  if (amount <= 0 || months <= 0) {
+    throw ArgumentError('Principal and term must be positive');
+  }
+  if (feePercent < 0 || feePercent >= 100) {
+    throw ArgumentError('Fee must be at least 0 and below 100 percent');
+  }
+  final rows = amortization(amount, annualRatePercent, months);
+  final interest = totalInterest(rows);
+  final fee = amount * feePercent / 100;
+  final net = amount - fee;
+  return ArrangementFee(
+    amount: amount,
+    feePercent: feePercent,
+    fee: _round2(fee),
+    netProceeds: _round2(net),
+    totalInterest: _round2(interest),
+    costOfCreditPercent: _round2((interest + fee) / net * 100),
+  );
+}
+
+double _round2(double value) => (value * 100).roundToDouble() / 100;

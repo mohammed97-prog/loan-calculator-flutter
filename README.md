@@ -26,7 +26,10 @@ flutter run -d chrome
 
 - **Loan** takes the amount, the annual rate and the term, and shows the
   monthly payment, the total interest and the cost of credit as a percentage of
-  the amount borrowed, then a year by year summary of the statement (what each
+  the amount borrowed, then the arrangement fee: a fee taken out of the money
+  up front, so the customer receives less than they repay and the cost of
+  credit is measured against what they actually receive. Below that is a year
+  by year summary of the statement (what each
   loan year costs in interest and principal and the balance left at the end of
   it), the month by month schedule with a running balance and a CSV export of
   it.

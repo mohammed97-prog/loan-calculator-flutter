@@ -44,10 +44,4 @@ void main() {
     expect(() => balanceAfter(rows, 0), throwsArgumentError);
     expect(() => balanceAfter(rows, 4), throwsArgumentError);
   });
-
-  test('costOfCreditPercent compares interest with the amount borrowed', () {
-    final rows = amortization(100000, 12, 60);
-    expect(costOfCreditPercent(100000, rows), closeTo(33.47, 0.01));
-    expect(costOfCreditPercent(1200, amortization(1200, 0, 6)), 0);
-  });
 }

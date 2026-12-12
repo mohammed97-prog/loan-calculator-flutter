@@ -22,10 +22,12 @@ class LoanState extends ChangeNotifier {
   final changeMonth = TextEditingController(text: '24');
   final newRate = TextEditingController(text: '14');
 
+  final arrangement = TextEditingController(text: '1');
   final paidMonths = TextEditingController(text: '24');
   final feePercent = TextEditingController(text: '2');
 
   List<TextEditingController> get controllers => [
+        arrangement,
         amount,
         rate,
         months,
@@ -50,6 +52,9 @@ class LoanState extends ChangeNotifier {
   double get repricedRate => number(newRate);
   int get paid => number(paidMonths).round();
   double get fee => number(feePercent);
+
+  /// Arrangement fee on the amount borrowed, as a percentage.
+  double get arrangementFeePercent => number(arrangement);
 
   @override
   void dispose() {

@@ -19,9 +19,12 @@ class LoanScreen extends StatelessWidget {
       animation: state,
       builder: (context, _) {
         List<ScheduleRow>? rows;
+        ArrangementFee? fee;
         String? error;
         try {
           rows = amortization(state.loanAmount, state.annualRate, state.term);
+          fee = arrangementFee(state.loanAmount, state.annualRate, state.term,
+              state.arrangementFeePercent);
         } on ArgumentError catch (e) {
           error = e.message.toString();
         }
@@ -90,6 +93,61 @@ class LoanScreen extends StatelessWidget {
                   ),
                 ],
               ),
+              if (fee != null) ...[
+                const SizedBox(height: 16),
+                Card(
+                  margin: EdgeInsets.zero,
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('Arrangement fee',
+                            style: Theme.of(context).textTheme.titleMedium),
+                        const SizedBox(height: 4),
+                        Text(
+                          'Banks often take a fee out of the money up front. '
+                          'It is charged on the amount borrowed, so the '
+                          'customer receives less than they repay, and the '
+                          'cost of credit is measured against what they '
+                          'actually receive.',
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                        const SizedBox(height: 12),
+                        Row(
+                          children: [
+                            NumberField(
+                              controller: state.arrangement,
+                              label: 'Fee % of amount',
+                              suffix: '%',
+                            ),
+                            const SizedBox(width: 24),
+                            Expanded(
+                              child: Stat(
+                                label: 'Net to the customer',
+                                value: money(fee.netProceeds),
+                              ),
+                            ),
+                            Expanded(
+                              child: Stat(
+                                label: 'Fee',
+                                value: money(fee.fee),
+                              ),
+                            ),
+                            Expanded(
+                              child: Stat(
+                                label: 'Cost of credit with the fee',
+                                value:
+                                    '${fee.costOfCreditPercent.toStringAsFixed(1)}%',
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
               const SizedBox(height: 16),
               Card(
                 margin: EdgeInsets.zero,

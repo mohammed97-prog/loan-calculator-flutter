@@ -25,11 +25,8 @@ flutter run -d chrome
 ## The app
 
 - **Loan** takes the amount, the annual rate and the term, and shows the
-  monthly payment, the total interest and the cost of credit as a percentage of
-  the amount borrowed, then the arrangement fee: a fee taken out of the money
-  up front, so the customer receives less than they repay and the cost of
-  credit is measured against what they actually receive. Below that is a year
-  by year summary of the statement (what each
+  monthly payment and the total interest, then a year by year summary of the
+  statement (what each
   loan year costs in interest and principal and the balance left at the end of
   it), the month by month schedule with a running balance and a CSV export of
   it.
@@ -55,8 +52,7 @@ cannot use shows its reason in place of the figures.
 ## Details
 
 - `lib/loan.dart` payment formula, schedule generation, total interest,
- the balance after a given month, the cost of credit as a percentage of the
- amount borrowed and a CSV export of the schedule
+ the balance after a given month and a CSV export of the schedule
 - `lib/prepayment.dart` schedule with a fixed extra monthly payment, how many
   months and how much interest the extra payment saves, and `extraToFinishIn`,
   the extra a month needed to clear the loan within a target term
